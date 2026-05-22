@@ -16,9 +16,7 @@ def run_command(command, description):
     """Run a command and handle errors"""
     print(f"\n🔄 {description}...")
     try:
-        result = subprocess.run(
-            command, shell=True, check=True, capture_output=True, text=True
-        )
+        result = subprocess.run(command, check=True, capture_output=True, text=True)
         print(f"✅ {description} completed successfully!")
         return True
     except subprocess.CalledProcessError as e:
@@ -42,14 +40,15 @@ def main():
 
     # Install requirements
     if not run_command(
-        f"{sys.executable} -m pip install -r requirements.txt",
+        [sys.executable, "-m", "pip", "install", "-r", "requirements.txt"],
         "Installing Python dependencies",
     ):
         sys.exit(1)
 
     # Run quantization
     if not run_command(
-        f"{sys.executable} quantize.py", "Downloading and quantizing model"
+        [sys.executable, "quantize.py"],
+        "Downloading and quantizing model",
     ):
         print("⚠️ Model quantization failed, but you can try running it manually later.")
 

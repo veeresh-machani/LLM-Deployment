@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Models and data
+
+model/
+quantized_model/
+*.bin
+*.pt
+*.onnx
+*.pth
