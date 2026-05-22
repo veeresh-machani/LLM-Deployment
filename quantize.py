@@ -9,7 +9,9 @@ from optimum.onnxruntime.configuration import AutoQuantizationConfig
 if sys.version_info >= (3, 14):
     from optimum.exporters import base as _exporter_base
 
-    def _exporter_config_init(self, config, task, int_dtype="int64", float_dtype="fp32"):
+    def _exporter_config_init(
+        self, config, task, int_dtype="int64", float_dtype="fp32"
+    ):
         self.task = task
         self._config = config
         self._normalized_config = type(self).NORMALIZED_CONFIG_CLASS(config)
